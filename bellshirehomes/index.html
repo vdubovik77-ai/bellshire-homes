@@ -670,11 +670,12 @@
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.4rem; font-weight: 400;
     color: white;
+    padding-left: 90px; /* clears the floating #ai-overlay-close button */
   }
   .pg-title em { color: var(--teal); font-style: italic; }
   .pg-close {
     background: none; border: 1px solid rgba(255,255,255,0.15);
-    color: white; width: 44px; height: 44px;
+    color: white; width: 44px; height: 44px; flex-shrink: 0;
     font-size: 1.4rem; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     transition: all 0.3s;
@@ -4051,13 +4052,14 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
         'Enatai 2.png',
         'Enatai 3.png',
         'Enatai 4.png',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-1.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-2.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-3.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-4.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-5.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-6.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-7.jpg',
+        'images/enatai/kitchen-09-day.webp',
+        'images/enatai/kitchen-01-day.webp',
+        'images/enatai/kitchen-07-day.webp',
+        'images/enatai/kitchen-04-day.webp',
+        'images/enatai/bath-09-day.webp',
+        'images/enatai/bath-01-day.webp',
+        'images/enatai/bath-10-day.webp',
+        'images/enatai/kitchen-09-sunset.webp',
       ]
     },
     {
@@ -4196,7 +4198,7 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
       const fullImgs = (projectGalleries[project.id] || project).images;
 
       // Update badge
-      if (countEl) countEl.textContent = project.location + ' · ' + fullImgs.length + ' photos';
+      if (countEl) countEl.textContent = project.location + ' · ' + fullImgs.length + (isRendering(fullImgs[0]) ? ' renderings' : ' photos');
 
       // Build marquee images (original + duplicate for loop)
       const imgs = project.images.map((src, i) =>
@@ -4245,17 +4247,42 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
   renderFeatured();
 
   // ===== PROJECT GALLERY =====
+  // Enatai pictures are renderings, not photos, so the photo viewers label them
+  const isRendering = src => /enatai/i.test(src);
   const projectGalleries = {
     '10425': {
-      title: '10425 SE 20th St — <em>Bellevue</em>',
+      title: '10425 SE 20th St — <em>Bellevue</em> · Renderings',
       images: [
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-1.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-2.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-3.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-4.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-5.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-6.jpg',
-        'https://bellshireinc.com/wp-content/uploads/2026/03/10425_ENATAI-RESIDENCE_01-7.jpg',
+        'Enatai 1.png',
+        'Enatai 2.png',
+        'Enatai 3.png',
+        'Enatai 4.png',
+        'images/enatai/kitchen-09-day.webp',
+        'images/enatai/kitchen-01-day.webp',
+        'images/enatai/kitchen-07-day.webp',
+        'images/enatai/kitchen-04-day.webp',
+        'images/enatai/bath-09-day.webp',
+        'images/enatai/bath-01-day.webp',
+        'images/enatai/bath-10-day.webp',
+        'images/enatai/kitchen-09-sunset.webp',
+        'images/enatai/kitchen-01-sunset.webp',
+        'images/enatai/kitchen-02-day.webp',
+        'images/enatai/kitchen-03-day.webp',
+        'images/enatai/kitchen-05-day.webp',
+        'images/enatai/kitchen-06-day.webp',
+        'images/enatai/kitchen-07-sunset.webp',
+        'images/enatai/kitchen-08-day.webp',
+        'images/enatai/kitchen-08-sunset.webp',
+        'images/enatai/kitchen-10-day.webp',
+        'images/enatai/bath-02-day.webp',
+        'images/enatai/bath-02-sunset.webp',
+        'images/enatai/bath-03-day.webp',
+        'images/enatai/bath-04-day.webp',
+        'images/enatai/bath-05-day.webp',
+        'images/enatai/bath-06-day.webp',
+        'images/enatai/bath-07-day.webp',
+        'images/enatai/bath-08-day.webp',
+        'images/enatai/bath-09-sunset.webp',
       ]
     },
     '312': {
@@ -4543,7 +4570,7 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
     const lb = document.getElementById('lightbox');
     document.getElementById('lightbox-img').src = galleryImages[idx];
     document.getElementById('lightbox-idx').textContent = idx + 1;
-    document.getElementById('lightbox-total').textContent = galleryImages.length;
+    document.getElementById('lightbox-total').textContent = galleryImages.length + (isRendering(galleryImages[idx]) ? ' · Rendering' : '');
     lb.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
@@ -6931,7 +6958,7 @@ function aiShowPropertyInVoice(propId) {
     + '<img id="ai-vp-img" src="' + imgs[0] + '" alt="' + prop.address + '" loading="lazy">'
     + '<span class="ai-vp-badge ' + (prop.status||'') + '">' + (statusLabels[prop.status]||'') + '</span>'
     + (imgs.length > 1
-        ? '<div class="ai-vp-img-counter"><span id="ai-vp-idx">1</span> / ' + imgs.length + '</div>'
+        ? '<div class="ai-vp-img-counter"><span id="ai-vp-idx">1</span> / ' + imgs.length + (isRendering(imgs[0]) ? ' · Rendering' : '') + '</div>'
           + '<div class="ai-vp-img-nav">'
           + '<button class="ai-vp-nav-btn" onclick="aiVpPhoto(-1)">&#8592;</button>'
           + '<button class="ai-vp-nav-btn" onclick="aiVpPhoto(1)">&#8594;</button>'
