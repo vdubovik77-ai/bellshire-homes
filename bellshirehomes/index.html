@@ -700,6 +700,7 @@
   }
   .pg-grid img.pg-loaded { animation: none; background: #1a1a1a; }
   .pg-grid img:hover { opacity: 0.85; }
+  .pg-grid.pg-has-hero img:first-child { grid-column: 1 / -1; height: calc(100vh - 100px); object-position: 50% 60%; }
   @keyframes pgShimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
   .property-status {
     position: absolute; top: 1.2rem; left: 0;
@@ -1749,6 +1750,7 @@
     .pg-title { font-size: 1.1rem; }
     .pg-grid { grid-template-columns: 1fr; gap: 2px; padding: 2px; }
     .pg-grid img { height: 240px; }
+    .pg-grid.pg-has-hero img:first-child { height: auto; }
   }
 
   @media (max-width: 480px) {
@@ -2794,7 +2796,7 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
     <!-- 1. 10425 SE 20th St — Presale -->
     <div class="property-card" onclick="openProjectGallery('10425')">
       <div class="property-img">
-        <img src="Enatai 1.png" alt="10425 SE 20th St" loading="lazy" decoding="async">
+        <img src="images/enatai/exterior-02-sunset.webp" alt="10425 SE 20th St" loading="lazy" decoding="async">
         <span class="property-status status-presale">Available for Presale</span>
       </div>
       <div class="property-body">
@@ -3283,7 +3285,7 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
           { value: '3', label: 'Car Garage' }
         ],
         desc: 'A rare presale opportunity in Enatai \u2014 one of Bellevue\u2019s most coveted neighborhoods. Architecturally bold design, premium finishes, and sweeping natural surroundings.',
-        image: 'Enatai 2.png',
+        image: 'images/enatai/exterior-02-sunset.webp',
         videoUrl: null
       },
       {
@@ -3729,7 +3731,7 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
       beds: 5, baths: '5', sqft: '4,517',
       status: 'presale',
       statusLabel: 'Available for Presale',
-      img: 'Enatai 1.png',
+      img: 'images/enatai/exterior-02-sunset.webp',
       url: 'https://bellshireinc.com/homes/10425-se-20th-st/'
     },
     {
@@ -4048,10 +4050,10 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
       name: '10425 SE 20th St',
       location: 'Bellevue',
       images: [
-        'Enatai 1.png',
-        'Enatai 2.png',
-        'Enatai 3.png',
-        'Enatai 4.png',
+        'images/enatai/exterior-02-sunset.webp',
+        'images/enatai/exterior-01-sunset.webp',
+        'images/enatai/patio-01-sunset.webp',
+        'images/enatai/living-02-sunset.webp',
         'images/enatai/kitchen-09-day.webp',
         'images/enatai/kitchen-01-day.webp',
         'images/enatai/kitchen-07-day.webp',
@@ -4252,11 +4254,24 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
   const projectGalleries = {
     '10425': {
       title: '10425 SE 20th St — <em>Bellevue</em> · Renderings',
+      hero: true,
       images: [
-        'Enatai 1.png',
-        'Enatai 2.png',
-        'Enatai 3.png',
-        'Enatai 4.png',
+        'images/enatai/exterior-02-sunset.webp',
+        'images/enatai/exterior-05-sunset.webp',
+        'images/enatai/exterior-01-sunset.webp',
+        'images/enatai/exterior-03-sunset.webp',
+        'images/enatai/patio-01-sunset.webp',
+        'images/enatai/patio-02-sunset.webp',
+        'images/enatai/garden-01-sunset.webp',
+        'images/enatai/living-02-sunset.webp',
+        'images/enatai/living-01-day.webp',
+        'images/enatai/entry-01-day.webp',
+        'images/enatai/entry-02-day.webp',
+        'images/enatai/stairs-01-day.webp',
+        'images/enatai/patio-03-sunset.webp',
+        'images/enatai/patio-04-sunset.webp',
+        'images/enatai/patio-05-sunset.webp',
+        'images/enatai/exterior-04-sunset.webp',
         'images/enatai/kitchen-09-day.webp',
         'images/enatai/kitchen-01-day.webp',
         'images/enatai/kitchen-07-day.webp',
@@ -4519,6 +4534,7 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
     if (!project) return;
     document.getElementById('pg-title').innerHTML = project.title;
     const grid = document.getElementById('pg-grid');
+    grid.classList.toggle('pg-has-hero', !!project.hero);
     grid.innerHTML = project.images.map((src, i) =>
       '<img src="' + src + '" alt="' + projectId + ' - Photo ' + (i+1) + '"'
       + ' loading="lazy" decoding="async"'
