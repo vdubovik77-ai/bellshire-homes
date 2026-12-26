@@ -4239,7 +4239,8 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
     const fullImgs = (projectGalleries[project.id] || project).images;
     galleryImages.length = 0;
     fullImgs.forEach(img => galleryImages.push(img));
-    openLightbox(idx);
+    const at = fullImgs.indexOf(project.images[idx]); // the strip and the full gallery have different orders
+    openLightbox(at < 0 ? idx : at);
   }
 
   // Init strip on load
@@ -4267,6 +4268,7 @@ body:has(#video-modal.active) #ai-overlay-close { display:flex; }
         'images/enatai/living-03-day.webp',
         'images/enatai/living-01-day.webp',
         'images/enatai/living-04-day.webp',
+        'images/enatai/living-05-night.webp',
         'images/enatai/dining-01-day.webp',
         'images/enatai/entry-01-day.webp',
         'images/enatai/entry-02-day.webp',
